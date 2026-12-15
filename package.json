@@ -1,0 +1,16 @@
+{
+  "name": "shopee-ofertas",
+  "version": "1.0.0",
+  "description": "Busca as melhores ofertas da Shopee todo dia e gera links de afiliado",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "coletar": "node src/coletar.js",
+    "simular": "node src/coletar.js --simulado",
+    "painel": "node src/painel.js",
+    "servidor": "node src/servidor.js",
+    "start": "node src/servidor.js",
+    "test": "node --test"
+  }
+}
