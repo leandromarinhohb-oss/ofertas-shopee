@@ -61,4 +61,19 @@ export default {
 
   // Quantos dias de histórico mostrar no painel
   diasNoPainel: 7,
+
+  // Publicação automática no Instagram (horários ficam em .github/workflows/instagram.yml)
+  instagram: {
+    postsPorVez: 1,          // quantos posts a cada horário agendado
+    naoRepetirDias: 30,      // não postar de novo o mesmo produto por X dias
+    marca: 'OFERTA RELÂMPAGO', // selo no canto da arte
+  },
+
+  // Vitrine pública (o "link na bio"): título e quantos dias de ofertas mostrar
+  vitrine: {
+    titulo: 'Ofertas Relâmpago ⚡',
+    subtitulo: 'Achadinhos da Shopee escolhidos todo dia',
+    instagram: 'promo.relampago.oficial',
+    dias: 3,
+  },
 };

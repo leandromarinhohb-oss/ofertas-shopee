@@ -4,7 +4,9 @@
   "description": "Busca as melhores ofertas da Shopee todo dia e gera links de afiliado",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "coletar": "node src/coletar.js",
     "simular": "node src/coletar.js --simulado",
@@ -12,5 +14,8 @@
     "servidor": "node src/servidor.js",
     "start": "node src/servidor.js",
     "test": "node --test"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
   }
 }

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ofertas do dia · Shopee</title>
+<style>
+  :root {
+    --laranja: #ee4d2d; --laranja-claro: #fff1ed; --texto: #1f1f1f; --suave: #6b6b6b;
+    --borda: #ececec; --fundo: #f6f6f6; --verde: #1a8a4c; --verde-claro: #e8f6ee; --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--fundo); color: var(--texto); -webkit-font-smoothing: antialiased; }
+  header { background: var(--card); border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 5; }
+  .topo { max-width: 1280px; margin: 0 auto; padding: 14px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 18px; margin: 0; display: flex; align-items: center; gap: 8px; }
+  h1 .logo { width: 28px; height: 28px; border-radius: 7px; background: var(--laranja); color: #fff;
+    display: grid; place-items: center; font-size: 15px; }
+  .controles { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  select, input[type=search] { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--borda);
+    border-radius: 8px; background: #fff; color: var(--texto); }
+  input[type=search] { width: 220px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px; }
+  .resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 13px; color: var(--suave); }
+  .aviso { background: #fff8e1; border: 1px solid #f3d57a; color: #6a5300; border-radius: 10px; padding: 10px 14px;
+    margin-bottom: 16px; font-size: 14px; }
+  .barra { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 14px; color: var(--suave); }
+  .barra .esp { flex: 1; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; overflow: hidden;
+    display: flex; flex-direction: column; transition: box-shadow .15s ease, opacity .15s ease; }
+  .card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.07); }
+  .card.postado { opacity: .55; }
+  .foto { position: relative; aspect-ratio: 1; background: #fafafa; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .selo-desc { position: absolute; top: 10px; left: 10px; background: var(--laranja); color: #fff; font-weight: 700;
+    font-size: 13px; padding: 4px 8px; border-radius: 6px; }
+  .nota-pont { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.72); color: #fff; font-size: 12px;
+    padding: 4px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .corpo { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .nome { font-size: 14px; line-height: 1.35; margin: 0; display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden; min-height: 38px; }
+  .precos { display: flex; align-items: baseline; gap: 8px; }
+  .preco { color: var(--laranja); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .de { color: var(--suave); text-decoration: line-through; font-size: 13px; }
+  .meta { font-size: 12.5px; color: var(--suave); display: flex; gap: 6px; flex-wrap: wrap; }
+  .comissao { background: var(--verde-claro); color: var(--verde); font-size: 13px; padding: 6px 9px; border-radius: 8px;
+    font-variant-numeric: tabular-nums; }
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+  button, .btn { font: inherit; font-size: 13px; padding: 8px; border-radius: 8px; border: 1px solid var(--borda);
+    background: #fff; color: var(--texto); cursor: pointer; text-align: center; text-decoration: none; }
+  button:hover, .btn:hover { border-color: #cfcfcf; }
+  button:active { transform: scale(.97); }
+  button.principal { background: var(--laranja); border-color: var(--laranja); color: #fff; }
+  button.principal:hover { background: #d8411f; }
+  button:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
+  label.check { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--suave); cursor: pointer; }
+  .vazio { text-align: center; padding: 60px 20px; color: var(--suave); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0;
+    background: #222; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px;
+    transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 640px) {
+    header { position: static; }
+    .controles { margin-left: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .controles > select, .controles > input { min-width: 0; width: 100%; }
+    .controles > #busca { grid-column: 1 / -1; order: -1; }
+    .controles > #estilo { grid-column: 1 / -1; }
+    .topo { padding: 12px 14px; }
+    main { padding: 14px; }
+    .resumo { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { padding: 10px 12px; } .kpi b { font-size: 18px; }
+    .grade { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .corpo { padding: 10px; } .preco { font-size: 17px; }
+    .acoes { grid-template-columns: 1fr; }
+    .acoes .btn[href*="imagem"], .acoes a:last-child { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <h1><span class="logo" aria-hidden="true">%</span> Ofertas do dia</h1>
+    <div class="controles">
+      <select id="dia" aria-label="Dia"></select>
+      <input id="busca" type="search" placeholder="Filtrar produto ou loja…" aria-label="Filtrar">
+      <select id="ordem" aria-label="Ordenar">
+        <option value="pontuacao">Melhor pontuação</option>
+        <option value="desconto">Maior desconto</option>
+        <option value="comissaoValor">Maior comissão (R$)</option>
+        <option value="comissaoTaxa">Maior comissão (%)</option>
+        <option value="vendas">Mais vendidos</option>
+        <option value="preco">Menor preço</option>
+      </select>
+      <select id="estilo" aria-label="Formato da legenda">
+        <option value="legenda">Legenda WhatsApp/Telegram</option>
+        <option value="legendaInstagram">Legenda Instagram</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="aviso"></div>
+  <section class="resumo" id="resumo"></section>
+  <div class="barra">
+    <span id="contagem"></span><span class="esp"></span>
+    <label class="check"><input type="checkbox" id="esconder"> Esconder já postados</label>
+    <button id="copiarTudo">Copiar todas as legendas</button>
+  </div>
+  <section class="grade" id="grade"></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const DIAS = [{"data":"2026-12-14","geradoEm":"2026-12-15T01:19:26.698Z","geradoEmTexto":"14/12/2026, 22:19","simulado":false,"resumo":{"encontrados":636,"aprovados":470,"escolhidos":20,"recusas":{"desconto baixo":140,"preço baixo":18,"nota baixa":5,"palavra bloqueada":2,"preço alto":1},"errosBusca":[],"segundos":126},"ofertas":[{"itemId":"18866975811","shopId":"457864097","nome":"beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]","preco":29.68,"precoMax":73.2,"precoOriginal":197.87,"desconto":85,"vendas":4937,"nota":5,"comissaoTaxa":0.24,"comissaoValor":7.12,"loja":"koksara.kbeauty","selo":"Loja Oficial","imagem":"https://cf.shopee.com.br/file/sg-11134207-8259u-mrqkxrp0z85if5","linkProduto":"https://shopee.com.br/product/457864097/18866975811","linkOferta":"https://s.shopee.com.br/5LEFwTb4I1","fimComissao":32503651199,"categorias":[100630,100664,100899],"origem":["skincare"],"pontuacao":94.7,"link":"https://s.shopee.com.br/7VIkWXQruq","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 beauty of joseon revive eye serum ginseng + retinal 10ml [mini] /…\n\n💸 De ~R$ 197,87~ por *R$ 29,68* (-85%)\n⭐ 5,0 · 4,9 mil+ vendidos\n✅ Loja Oficial\n\n🛒 Garanta o seu: https://s.shopee.com.br/7VIkWXQruq\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 beauty of joseon revive eye serum ginseng + retinal 10ml [mini] /…\n\n💸 De R$ 197,87 por R$ 29,68 (-85%)\n⭐ 5,0 · 4,9 mil+ vendidos\n✅ Loja Oficial\n\n🔗 Link na bio → oferta nº 1 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":1,"dia":"14/12"},{"itemId":"42363772189","shopId":"457864097","nome":"[OFFICIAL] Numbuzin No.9 NAD Bio Lifting Eye Cream 10ml / 20ml /Duo Set","preco":91.5,"precoMax":189,"precoOriginal":277.27,"desconto":67,"vendas":3922,"nota":5,"comissaoTaxa":0.24,"comissaoValor":21.96,"loja":"koksara.kbeauty","selo":"Loja Oficial","imagem":"https://cf.shopee.com.br/file/sg-11134207-82596-mwawadwfnksucb","linkProduto":"https://shopee.com.br/product/457864097/42363772189","linkOferta":"https://s.shopee.com.br/3qPS9igmKw","fimComissao":32503651199,"categorias":[100630,100664,100899],"origem":["skincare"],"pontuacao":88.4,"link":"https://s.shopee.com.br/5qAWXTb8Fi","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 [OFFICIAL] Numbuzin No.9 NAD Bio Lifting Eye Cream 10ml / 20ml /Duo…\n\n💸 De ~R$ 277,27~ por *R$ 91,50* (-67%)\n⭐ 5,0 · 3,9 mil+ vendidos\n✅ Loja Oficial\n\n🛒 Garanta o seu: https://s.shopee.com.br/5qAWXTb8Fi\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 [OFFICIAL] Numbuzin No.9 NAD Bio Lifting Eye Cream 10ml / 20ml /Duo…\n\n💸 De R$ 277,27 por R$ 91,50 (-67%)\n⭐ 5,0 · 3,9 mil+ vendidos\n✅ Loja Oficial\n\n🔗 Link na bio → oferta nº 2 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":2,"dia":"14/12"},{"itemId":"22293678055","shopId":"488948242","nome":"3d Hydra Lipgloss Kiko Milano","preco":20.88,"precoMax":20.88,"precoOriginal":149.14,"desconto":86,"vendas":8289,"nota":4.9,"comissaoTaxa":0.13,"comissaoValor":2.71,"loja":"AAB Mega Compras","selo":"","imagem":"https://cf.shopee.com.br/file/br-11134207-7r98o-m5fu59n5bpe8b4","linkProduto":"https://shopee.com.br/product/488948242/22293678055","linkOferta":"https://s.shopee.com.br/qlqa3R6b5","fimComissao":32503651199,"categorias":[100630,100662,100883],"origem":["maquiagem"],"pontuacao":85.6,"link":"https://s.shopee.com.br/7pvauw8iNc","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 3d Hydra Lipgloss Kiko Milano\n\n💸 De ~R$ 149,14~ por *R$ 20,88* (-86%)\n⭐ 4,9 · 8,3 mil+ vendidos\n\n🛒 Garanta o seu: https://s.shopee.com.br/7pvauw8iNc\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 3d Hydra Lipgloss Kiko Milano\n\n💸 De R$ 149,14 por R$ 20,88 (-86%)\n⭐ 4,9 · 8,3 mil+ vendidos\n\n🔗 Link na bio → oferta nº 3 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":3,"dia":"14/12"},{"itemId":"22392992790","shopId":"415175805","nome":"Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de Ovo 2 em 1","preco":18.69,"precoMax":18.69,"precoOriginal":89,"desconto":79,"vendas":12831,"nota":4.8,"comissaoTaxa":0.13,"comissaoValor":2.43,"loja":"Isabela Top","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/sg-11134201-7rd48-lupf3z3a40mxf1","linkProduto":"https://shopee.com.br/product/415175805/22392992790","linkOferta":"https://s.shopee.com.br/BW9mqBVF9","fimComissao":32503651199,"categorias":[100010,100041,100195],"origem":["utensílios cozinha"],"pontuacao":84.7,"link":"https://s.shopee.com.br/7pvauwDBPF","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de…\n\n💸 De ~R$ 89,00~ por *R$ 18,69* (-79%)\n⭐ 4,8 · 12 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/7pvauwDBPF\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de…\n\n💸 De R$ 89,00 por R$ 18,69 (-79%)\n⭐ 4,8 · 12 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 4 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":4,"dia":"14/12"},{"itemId":"19899586753","shopId":"1103946075","nome":"Fone de Ouvido Sem Fio Com Cancelamento De Ruído Bluetooth Pop-Up","preco":42.89,"precoMax":42.89,"precoOriginal":194.95,"desconto":78,"vendas":7663,"nota":4.8,"comissaoTaxa":0.14,"comissaoValor":6,"loja":"JX VERDE","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/sg-11134201-7rffm-m4f5wo6pi7mjaa","linkProduto":"https://shopee.com.br/product/1103946075/19899586753","linkOferta":"https://s.shopee.com.br/2Vu4ZEiKde","fimComissao":32503651199,"categorias":[100535,100578,0],"origem":["fone bluetooth"],"pontuacao":84.3,"link":"https://s.shopee.com.br/2gDUlf0O0v","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Fone de Ouvido Sem Fio Com Cancelamento De Ruído Bluetooth Pop-Up\n\n💸 De ~R$ 194,95~ por *R$ 42,89* (-78%)\n⭐ 4,8 · 7,7 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/2gDUlf0O0v\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Fone de Ouvido Sem Fio Com Cancelamento De Ruído Bluetooth Pop-Up\n\n💸 De R$ 194,95 por R$ 42,89 (-78%)\n⭐ 4,8 · 7,7 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 5 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":5,"dia":"14/12"},{"itemId":"22894216657","shopId":"1545872929","nome":"Sacos Lavar Sapato Saco De Viagem Armazenamento Malha Lavanderia Anti Deformação Saco de Lavagem Sapato","preco":17.44,"precoMax":17.44,"precoOriginal":49.83,"desconto":65,"vendas":2311,"nota":4.9,"comissaoTaxa":0.18,"comissaoValor":3.14,"loja":"Rio Shop Bazar","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/br-11134207-7r98o-mc29ytujg7fr19","linkProduto":"https://shopee.com.br/product/1545872929/22894216657","linkOferta":"https://s.shopee.com.br/AKcvtenItq","fimComissao":32503651199,"categorias":[100636,100721,101257],"origem":["organizador"],"pontuacao":82.3,"link":"https://s.shopee.com.br/4Vf8x1yHvU","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Sacos Lavar Sapato Saco De Viagem Armazenamento Malha Lavanderia Anti…\n\n💸 De ~R$ 49,83~ por *R$ 17,44* (-65%)\n⭐ 4,9 · 2,3 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/4Vf8x1yHvU\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Sacos Lavar Sapato Saco De Viagem Armazenamento Malha Lavanderia Anti…\n\n💸 De R$ 49,83 por R$ 17,44 (-65%)\n⭐ 4,9 · 2,3 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 6 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":6,"dia":"14/12"},{"itemId":"22293575369","shopId":"488948242","nome":"Mascara De Cilios Melu Ruby Rose Rimel Peel Off Alta Fixação-14.5g","preco":11.99,"precoMax":11.99,"precoOriginal":39.97,"desconto":70,"vendas":9199,"nota":4.9,"comissaoTaxa":0.13,"comissaoValor":1.56,"loja":"AAB Mega Compras","selo":"","imagem":"https://cf.shopee.com.br/file/br-11134207-7r98o-m36oq3afyevv79","linkProduto":"https://shopee.com.br/product/488948242/22293575369","linkOferta":"https://s.shopee.com.br/1gKxZaNvu8","fimComissao":32503651199,"categorias":[100630,100662,100882],"origem":["maquiagem"],"pontuacao":81.5,"link":"https://s.shopee.com.br/1gKxZbajBo","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Mascara De Cilios Melu Ruby Rose Rimel Peel Off Alta Fixação-14.5g\n\n💸 De ~R$ 39,97~ por *R$ 11,99* (-70%)\n⭐ 4,9 · 9,2 mil+ vendidos\n\n🛒 Garanta o seu: https://s.shopee.com.br/1gKxZbajBo\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Mascara De Cilios Melu Ruby Rose Rimel Peel Off Alta Fixação-14.5g\n\n💸 De R$ 39,97 por R$ 11,99 (-70%)\n⭐ 4,9 · 9,2 mil+ vendidos\n\n🔗 Link na bio → oferta nº 7 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":7,"dia":"14/12"},{"itemId":"23698311645","shopId":"922783555","nome":"Caneta de Sobrancelha Fio a Fio 4 Pontas maquiagem À Prova D'Água Preenche Falhas Natural Maquiagem","preco":17.98,"precoMax":24.99,"precoOriginal":89.9,"desconto":80,"vendas":10594,"nota":4.7,"comissaoTaxa":0.11,"comissaoValor":1.98,"loja":"Vallene Beauty Co.","selo":"","imagem":"https://cf.shopee.com.br/file/br-11134211-820l8-ms8njpxdznrb76","linkProduto":"https://shopee.com.br/product/922783555/23698311645","linkOferta":"https://s.shopee.com.br/9V3otyu70R","fimComissao":32503651199,"categorias":[100630,100662,100882],"origem":["maquiagem"],"pontuacao":80.7,"link":"https://s.shopee.com.br/W90BSfAZk","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Caneta de Sobrancelha Fio a Fio 4 Pontas maquiagem À Prova D'Água…\n\n💸 De ~R$ 89,90~ por *R$ 17,98* (-80%)\n⭐ 4,7 · 10 mil+ vendidos\n\n🛒 Garanta o seu: https://s.shopee.com.br/W90BSfAZk\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Caneta de Sobrancelha Fio a Fio 4 Pontas maquiagem À Prova D'Água…\n\n💸 De R$ 89,90 por R$ 17,98 (-80%)\n⭐ 4,7 · 10 mil+ vendidos\n\n🔗 Link na bio → oferta nº 8 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":8,"dia":"14/12"},{"itemId":"52908490120","shopId":"1006215031","nome":"Bastão de Sombra com Textura Suave, Fácil de Misturar, Longa Duração, Impermeável e Portátil para Maquiagem dos Olhos","preco":14.29,"precoMax":17.27,"precoOriginal":68.05,"desconto":79,"vendas":4109,"nota":4.7,"comissaoTaxa":0.13,"comissaoValor":1.86,"loja":"Choice Oficial","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/sg-11134201-8258v-mukcpdcmn20z04","linkProduto":"https://shopee.com.br/product/1006215031/52908490120","linkOferta":"https://s.shopee.com.br/115GmMQTG4","fimComissao":32503651199,"categorias":[100630,100662,100882],"origem":["maquiagem"],"pontuacao":80.5,"link":"https://s.shopee.com.br/9fNF6JAXDA","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Bastão de Sombra com Textura Suave, Fácil de Misturar, Longa Duração,…\n\n💸 De ~R$ 68,05~ por *R$ 14,29* (-79%)\n⭐ 4,7 · 4,1 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/9fNF6JAXDA\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Bastão de Sombra com Textura Suave, Fácil de Misturar, Longa Duração,…\n\n💸 De R$ 68,05 por R$ 14,29 (-79%)\n⭐ 4,7 · 4,1 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 9 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":9,"dia":"14/12"},{"itemId":"23098686875","shopId":"1541994310","nome":"Abajur Recarregável Touch Luminária Retrátil em Aço com Luz de Led Branco Quente Ajustável-USB","preco":32.98,"precoMax":32.98,"precoOriginal":99.94,"desconto":67,"vendas":3939,"nota":4.8,"comissaoTaxa":0.16,"comissaoValor":5.28,"loja":"Nova Link","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/br-11134207-7r98o-mbpku4t6ql3t16","linkProduto":"https://shopee.com.br/product/1541994310/23098686875","linkOferta":"https://s.shopee.com.br/qlqaH3N2I","fimComissao":32503651199,"categorias":[100636,100719,0],"origem":["luminária led"],"pontuacao":80.4,"link":"https://s.shopee.com.br/1W1XNWRJ90","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Abajur Recarregável Touch Luminária Retrátil em Aço com Luz de Led…\n\n💸 De ~R$ 99,94~ por *R$ 32,98* (-67%)\n⭐ 4,8 · 3,9 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/1W1XNWRJ90\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Abajur Recarregável Touch Luminária Retrátil em Aço com Luz de Led…\n\n💸 De R$ 99,94 por R$ 32,98 (-67%)\n⭐ 4,8 · 3,9 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 10 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":10,"dia":"14/12"},{"itemId":"22093160276","shopId":"1180920205","nome":"2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D'água T800 Ultra2 MAX","preco":43.99,"precoMax":69.88,"precoOriginal":157.11,"desconto":72,"vendas":2002,"nota":4.7,"comissaoTaxa":0.16,"comissaoValor":7.04,"loja":"-BML-","selo":"","imagem":"https://cf.shopee.com.br/file/sg-11134201-7rdym-lxrzfhio6fhl9d","linkProduto":"https://shopee.com.br/product/1180920205/22093160276","linkOferta":"https://s.shopee.com.br/8VBHiHL15j","fimComissao":32503651199,"categorias":[100013,100074,100270],"origem":["smartwatch"],"pontuacao":79.6,"link":"https://s.shopee.com.br/4B2IYQLPxs","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À…\n\n💸 De ~R$ 157,11~ por *R$ 43,99* (-72%)\n⭐ 4,7 · 2 mil+ vendidos\n\n🛒 Garanta o seu: https://s.shopee.com.br/4B2IYQLPxs\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À…\n\n💸 De R$ 157,11 por R$ 43,99 (-72%)\n⭐ 4,7 · 2 mil+ vendidos\n\n🔗 Link na bio → oferta nº 11 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":11,"dia":"14/12"},{"itemId":"23998316312","shopId":"1462786458","nome":"155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas","preco":23.99,"precoMax":79.9,"precoOriginal":104.3,"desconto":77,"vendas":3322,"nota":4.7,"comissaoTaxa":0.13,"comissaoValor":3.12,"loja":"Jonny Home","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/br-11134207-820lm-mskyp8zm718k5a","linkProduto":"https://shopee.com.br/product/1462786458/23998316312","linkOferta":"https://s.shopee.com.br/7Afu7pzMKR","fimComissao":32503651199,"categorias":[100636,100721,101254],"origem":["organizador"],"pontuacao":79.2,"link":"https://s.shopee.com.br/2BHEAkXZLJ","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 155L/180L/195L Caixa Multifuncional De Armazenamento De Grande…\n\n💸 De ~R$ 104,30~ por *R$ 23,99* (-77%)\n⭐ 4,7 · 3,3 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/2BHEAkXZLJ\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 155L/180L/195L Caixa Multifuncional De Armazenamento De Grande…\n\n💸 De R$ 104,30 por R$ 23,99 (-77%)\n⭐ 4,7 · 3,3 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 12 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":12,"dia":"14/12"},{"itemId":"22793967394","shopId":"1360717076","nome":"Kit Quebra Cabeças Educativos Infantil 3d Diy Feito À Mão Presente","preco":12.5,"precoMax":17.99,"precoOriginal":54.35,"desconto":77,"vendas":2556,"nota":4.9,"comissaoTaxa":0.11,"comissaoValor":1.38,"loja":"raydyn-T","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/br-11134207-7r98o-m9g2lajue7g963","linkProduto":"https://shopee.com.br/product/1360717076/22793967394","linkOferta":"https://s.shopee.com.br/7VIkWWzzP5","fimComissao":32503651199,"categorias":[100632,100684,101012],"origem":["brinquedo infantil"],"pontuacao":79.1,"link":"https://s.shopee.com.br/30qLAHYJad","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Kit Quebra Cabeças Educativos Infantil 3d Diy Feito À Mão Presente\n\n💸 De ~R$ 54,35~ por *R$ 12,50* (-77%)\n⭐ 4,9 · 2,6 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/30qLAHYJad\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Kit Quebra Cabeças Educativos Infantil 3d Diy Feito À Mão Presente\n\n💸 De R$ 54,35 por R$ 12,50 (-77%)\n⭐ 4,9 · 2,6 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 13 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":13,"dia":"14/12"},{"itemId":"20197726295","shopId":"989926234","nome":"Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológico Anti-Poeira Umidade Insetos Multiuso","preco":15.99,"precoMax":43.98,"precoOriginal":59.22,"desconto":73,"vendas":5166,"nota":4.9,"comissaoTaxa":0.11,"comissaoValor":1.76,"loja":"TIKO SHOP","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/sg-11134201-7rd3t-m7np9ti1i0ar99","linkProduto":"https://shopee.com.br/product/989926234/20197726295","linkOferta":"https://s.shopee.com.br/3LTBYnDx64","fimComissao":32503651199,"categorias":[100636,100721,101259],"origem":["organizador"],"pontuacao":78.9,"link":"https://s.shopee.com.br/7KzKKFMhRX","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológico…\n\n💸 De ~R$ 59,22~ por *R$ 15,99* (-73%)\n⭐ 4,9 · 5,2 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/7KzKKFMhRX\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológico…\n\n💸 De R$ 59,22 por R$ 15,99 (-73%)\n⭐ 4,9 · 5,2 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 14 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":14,"dia":"14/12"},{"itemId":"21798317249","shopId":"1446851090","nome":"Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológico Anti-Poeira Umidade Insetos Multiuso","preco":13.75,"precoMax":36.85,"precoOriginal":50.93,"desconto":73,"vendas":4862,"nota":4.9,"comissaoTaxa":0.11,"comissaoValor":1.51,"loja":"Salmão Store","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/sg-11134201-82604-mkl9x7fu5dz741","linkProduto":"https://shopee.com.br/product/1446851090/21798317249","linkOferta":"https://s.shopee.com.br/8KrrVyuuxW","fimComissao":32503651199,"categorias":[100636,100721,101259],"origem":["organizador"],"pontuacao":78.8,"link":"https://s.shopee.com.br/2qWuxyiELV","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológico…\n\n💸 De ~R$ 50,93~ por *R$ 13,75* (-73%)\n⭐ 4,9 · 4,9 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/2qWuxyiELV\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Caixa Saco Organizador Cobertor Casaco Guarda Roupa Ecológico…\n\n💸 De R$ 50,93 por R$ 13,75 (-73%)\n⭐ 4,9 · 4,9 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 15 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":15,"dia":"14/12"},{"itemId":"27893329314","shopId":"1362613236","nome":"Lançamento De Smartwatch Relógio Inteligente Com Tela Infinita E Duas Alças , Estilo Tecnologia Para Homens Mulheres","preco":47.99,"precoMax":79.99,"precoOriginal":129.7,"desconto":63,"vendas":1266,"nota":4.8,"comissaoTaxa":0.18,"comissaoValor":8.64,"loja":"Cc conveniência","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/sg-11134201-825ac-mg5y351q9r7z3c","linkProduto":"https://shopee.com.br/product/1362613236/27893329314","linkOferta":"https://s.shopee.com.br/2BHEAdj7x3","fimComissao":32503651199,"categorias":[100013,100074,100270],"origem":["smartwatch"],"pontuacao":78.6,"link":"https://s.shopee.com.br/9V3ouEN758","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Lançamento De Smartwatch Relógio Inteligente Com Tela Infinita E Duas…\n\n💸 De ~R$ 129,70~ por *R$ 47,99* (-63%)\n⭐ 4,8 · 1,3 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/9V3ouEN758\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Lançamento De Smartwatch Relógio Inteligente Com Tela Infinita E Duas…\n\n💸 De R$ 129,70 por R$ 47,99 (-63%)\n⭐ 4,8 · 1,3 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 16 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":16,"dia":"14/12"},{"itemId":"25293647491","shopId":"457864097","nome":"Celimax The Vita A Retinal Shot Tightening Booster 15ml","preco":136.5,"precoMax":136.5,"precoOriginal":220.16,"desconto":38,"vendas":13160,"nota":5,"comissaoTaxa":0.26,"comissaoValor":35.49,"loja":"koksara.kbeauty","selo":"Loja Oficial","imagem":"https://cf.shopee.com.br/file/sg-11134207-825ai-mr9pynhmd43k22","linkProduto":"https://shopee.com.br/product/457864097/25293647491","linkOferta":"https://s.shopee.com.br/80F17NQusH","fimComissao":32503651199,"categorias":[100630,100664,100896],"origem":["skincare"],"pontuacao":78.5,"link":"https://s.shopee.com.br/3g61xVnrCV","legenda":"🔥 OFERTA DO DIA\n\n📦 Celimax The Vita A Retinal Shot Tightening Booster 15ml\n\n💸 De ~R$ 220,16~ por *R$ 136,50* (-38%)\n⭐ 5,0 · 13 mil+ vendidos\n✅ Loja Oficial\n\n🛒 Garanta o seu: https://s.shopee.com.br/3g61xVnrCV\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🔥 OFERTA DO DIA\n\n📦 Celimax The Vita A Retinal Shot Tightening Booster 15ml\n\n💸 De R$ 220,16 por R$ 136,50 (-38%)\n⭐ 5,0 · 13 mil+ vendidos\n✅ Loja Oficial\n\n🔗 Link na bio → oferta nº 17 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":17,"dia":"14/12"},{"itemId":"58264038982","shopId":"465623800","nome":"Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow","preco":10,"precoMax":18.88,"precoOriginal":50,"desconto":80,"vendas":9848,"nota":4.9,"comissaoTaxa":0.07,"comissaoValor":0.7,"loja":"M&D Brasil Atacadista","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/sg-11134201-8257z-mqhxl7ssw0svcb","linkProduto":"https://shopee.com.br/product/465623800/58264038982","linkOferta":"https://s.shopee.com.br/7VIkWSSotU","fimComissao":32503651199,"categorias":[100630,100663,100886],"origem":["skincare"],"pontuacao":78.5,"link":"https://s.shopee.com.br/BW9n55VqH","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting…\n\n💸 De ~R$ 50,00~ por *R$ 10,00* (-80%)\n⭐ 4,9 · 9,8 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/BW9n55VqH\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting…\n\n💸 De R$ 50,00 por R$ 10,00 (-80%)\n⭐ 4,9 · 9,8 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 18 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":18,"dia":"14/12"},{"itemId":"22694204664","shopId":"1531826276","nome":"Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v","preco":29.98,"precoMax":37.97,"precoOriginal":99.93,"desconto":70,"vendas":7187,"nota":4.9,"comissaoTaxa":0.11,"comissaoValor":3.3,"loja":"PENGFA TECH LTDA","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/br-11134207-7r98o-mbxi2wd1amvtfc","linkProduto":"https://shopee.com.br/product/1531826276/22694204664","linkOferta":"https://s.shopee.com.br/3g61xGyB8y","fimComissao":32503651199,"categorias":[100010,100041,100208],"origem":["utensílios cozinha"],"pontuacao":78.4,"link":"https://s.shopee.com.br/1BOgyggtSr","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v\n\n💸 De ~R$ 99,93~ por *R$ 29,98* (-70%)\n⭐ 4,9 · 7,2 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/1BOgyggtSr\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v\n\n💸 De R$ 99,93 por R$ 29,98 (-70%)\n⭐ 4,9 · 7,2 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 19 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":19,"dia":"14/12"},{"itemId":"22499056874","shopId":"1158053430","nome":"Smartwatch MINI 38MM PRO Com monitor De Frequência Cardíaca Do Computador São Paulo pronta entrega","preco":52.99,"precoMax":102.99,"precoOriginal":203.81,"desconto":74,"vendas":1639,"nota":4.8,"comissaoTaxa":0.13,"comissaoValor":6.89,"loja":"Os produtos preferidos","selo":"Indicado","imagem":"https://cf.shopee.com.br/file/br-11134207-81z1k-mg4sqr0e5nggcd","linkProduto":"https://shopee.com.br/product/1158053430/22499056874","linkOferta":"https://s.shopee.com.br/7Afu7pQ5nb","fimComissao":32503651199,"categorias":[100013,100074,100270],"origem":["smartwatch"],"pontuacao":77.7,"link":"https://s.shopee.com.br/3qPS9ozwNv","legenda":"🚨 PREÇO DESPENCOU!\n\n📦 Smartwatch MINI 38MM PRO Com monitor De Frequência Cardíaca Do…\n\n💸 De ~R$ 203,81~ por *R$ 52,99* (-74%)\n⭐ 4,8 · 1,6 mil+ vendidos\n✅ Indicado\n\n🛒 Garanta o seu: https://s.shopee.com.br/3qPS9ozwNv\n\n⚠️ Preço e estoque podem mudar a qualquer momento.","legendaInstagram":"🚨 PREÇO DESPENCOU!\n\n📦 Smartwatch MINI 38MM PRO Com monitor De Frequência Cardíaca Do…\n\n💸 De R$ 203,81 por R$ 52,99 (-74%)\n⭐ 4,8 · 1,6 mil+ vendidos\n✅ Indicado\n\n🔗 Link na bio → oferta nº 20 (14/12)\n\n⚠️ Preço e estoque podem mudar a qualquer momento.\nLink de afiliado: posso receber comissão pelas compras.\n\n#shopee #achadinhos #ofertas #promocao #achadinhosshopee","numero":20,"dia":"14/12"}]}];
+const $ = (id) => document.getElementById(id);
+const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vendas = (v) => v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : String(v);
+
+let postados = {};
+try { postados = JSON.parse(localStorage.getItem('postados') || '{}'); } catch {}
+const salvarPostados = () => { try { localStorage.setItem('postados', JSON.stringify(postados)); } catch {} };
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1600);
+}
+async function copiar(texto, msg) {
+  try { await navigator.clipboard.writeText(texto); }
+  catch {
+    const a = document.createElement('textarea'); a.value = texto; document.body.appendChild(a);
+    a.select(); document.execCommand('copy'); a.remove();
+  }
+  toast(msg);
+}
+
+if (!DIAS.length) {
+  $('grade').innerHTML = '<div class="vazio">Nenhuma coleta ainda. Rode <code>npm run coletar</code>.</div>';
+} else {
+  $('dia').innerHTML = DIAS.map((d, i) => {
+    const [a, m, dd] = d.data.split('-');
+    return '<option value="' + i + '">' + (i === 0 ? 'Hoje · ' : '') + dd + '/' + m + '/' + a + '</option>';
+  }).join('');
+  ['dia', 'busca', 'ordem', 'estilo', 'esconder'].forEach((id) => $(id).addEventListener('input', render));
+  render();
+}
+
+function ofertasVisiveis() {
+  const d = DIAS[+$('dia').value];
+  const q = $('busca').value.trim().toLowerCase();
+  const ordem = $('ordem').value;
+  let lista = d.ofertas.filter((o) => !q || (o.nome + ' ' + o.loja).toLowerCase().includes(q));
+  if ($('esconder').checked) lista = lista.filter((o) => !postados[o.itemId]);
+  return lista.sort((a, b) => ordem === 'preco' ? a.preco - b.preco : b[ordem] - a[ordem]);
+}
+
+function render() {
+  const d = DIAS[+$('dia').value];
+  const lista = ofertasVisiveis();
+  const media = (k) => d.ofertas.reduce((s, o) => s + o[k], 0) / (d.ofertas.length || 1);
+  $('aviso').innerHTML = d.simulado
+    ? '<div class="aviso">⚠️ Estes são <b>dados simulados</b> para teste. Configure as credenciais e rode a coleta real.</div>' : '';
+  $('resumo').innerHTML = [
+    [d.ofertas.length, 'ofertas escolhidas'],
+    [d.resumo.encontrados.toLocaleString('pt-BR'), 'produtos analisados'],
+    [Math.round(media('desconto')) + '%', 'desconto médio'],
+    [(media('comissaoTaxa') * 100).toFixed(1).replace('.', ',') + '%', 'comissão média'],
+    [(d.geradoEmTexto.split(', ')[1] || d.geradoEmTexto), 'atualizado em ' + (d.geradoEmTexto.split(', ')[0] || '').slice(0, 5)],
+  ].map(([v, t]) => '<div class="kpi"><b>' + esc(v) + '</b><span>' + t + '</span></div>').join('');
+  $('contagem').textContent = lista.length + ' de ' + d.ofertas.length + ' ofertas';
+
+  $('grade').innerHTML = lista.map((o) => `
+    <article class="card${postados[o.itemId] ? ' postado' : ''}" data-id="${esc(o.itemId)}">
+      <div class="foto">
+        <img src="${esc(o.imagem)}" alt="" loading="lazy">
+        ${o.desconto ? '<span class="selo-desc">' + (o.numero ? 'nº ' + o.numero + ' · ' : '') + '-' + o.desconto + '%</span>' : ''}
+        <span class="nota-pont" title="Pontuação da oferta">★ ${o.pontuacao.toFixed(0)}</span>
+      </div>
+      <div class="corpo">
+        <h2 class="nome" title="${esc(o.nome)}">${esc(o.nome)}</h2>
+        <div class="precos"><span class="preco">${brl(o.preco)}</span>${o.desconto ? '<span class="de">' + brl(o.precoOriginal) + '</span>' : ''}</div>
+        <div class="meta"><span>⭐ ${o.nota.toFixed(1).replace('.', ',')}</span>·<span>${vendas(o.vendas)} vendidos</span>${o.selo ? '·<span>' + esc(o.selo) + '</span>' : ''}</div>
+        <div class="meta">${esc(o.loja)}</div>
+        <div class="comissao">Comissão ${(o.comissaoTaxa * 100).toFixed(1).replace('.', ',')}% · ~${brl(o.comissaoValor)} por venda</div>
+        <div class="acoes">
+          <button class="principal" data-acao="legenda">Copiar legenda</button>
+          <button data-acao="link">Copiar link</button>
+          <a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">Abrir na Shopee</a>
+          <a class="btn" href="${esc(o.imagem)}" target="_blank" rel="noopener">Ver imagem</a>
+        </div>
+        <label class="check"><input type="checkbox" data-acao="postado" ${postados[o.itemId] ? 'checked' : ''}> Já postei</label>
+      </div>
+    </article>`).join('') || '<div class="vazio">Nenhuma oferta com esse filtro.</div>';
+}
+
+$('grade').addEventListener('click', (e) => {
+  const alvo = e.target.closest('[data-acao]');
+  if (!alvo) return;
+  const id = alvo.closest('.card').dataset.id;
+  const o = DIAS[+$('dia').value].ofertas.find((x) => x.itemId === id);
+  const acao = alvo.dataset.acao;
+  if (acao === 'link') copiar(o.link, 'Link copiado');
+  if (acao === 'legenda') copiar(o[$('estilo').value], 'Legenda copiada');
+  if (acao === 'postado') {
+    if (alvo.checked) postados[id] = Date.now(); else delete postados[id];
+    salvarPostados(); alvo.closest('.card').classList.toggle('postado', alvo.checked);
+  }
+});
+$('copiarTudo').addEventListener('click', () => {
+  const textos = ofertasVisiveis().map((o) => o[$('estilo').value]);
+  copiar(textos.join('\n\n━━━━━━━━━━\n\n'), textos.length + ' legendas copiadas');
+});
+</script>
+</body>
+</html>

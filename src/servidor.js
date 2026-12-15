@@ -72,7 +72,7 @@ const servidor = http.createServer(async (req, res) => {
     res.writeHead(fs.existsSync(arq) ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8' });
     return res.end(fs.existsSync(arq) ? fs.readFileSync(arq) : '{}');
   }
-  const painel = path.join(PASTA_PAINEL, 'index.html');
+  const painel = path.join(PASTA_PAINEL, url.pathname === '/vitrine' ? 'index.html' : 'painel.html');
   if (!fs.existsSync(painel)) gerarPainel();
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(fs.readFileSync(painel));

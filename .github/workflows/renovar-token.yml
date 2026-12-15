@@ -1,0 +1,31 @@
+name: Renovar token do Instagram
+
+# O token do Instagram vale 60 dias. Este robô renova toda segunda-feira.
+# Precisa do Secret GH_PAT (token do GitHub com permissão de editar Secrets deste repositório).
+on:
+  schedule:
+    - cron: '23 12 * * 1'
+  workflow_dispatch:
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    env:
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Renovar e salvar o novo token
+        run: |
+          if [ -z "$GH_TOKEN" ] || [ -z "$INSTAGRAM_TOKEN" ]; then
+            echo "::warning::Faltam os Secrets GH_PAT e/ou INSTAGRAM_TOKEN; renovação automática desligada."
+            exit 0
+          fi
+          node src/instagram.js renovar
+          echo "::add-mask::$(cat token-novo.txt)"
+          gh secret set INSTAGRAM_TOKEN --repo "$GITHUB_REPOSITORY" < token-novo.txt
+          rm -f token-novo.txt
+          echo "Secret INSTAGRAM_TOKEN atualizado."

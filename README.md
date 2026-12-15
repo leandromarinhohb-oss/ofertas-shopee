@@ -34,7 +34,7 @@ O GitHub roda a coleta todo dia às 07:00 (Brasília) e publica o painel num end
    - `SHOPEE_APP_SECRET` = sua Senha da API
 4. Em **Settings → Pages**: *Source* = **Deploy from a branch**, *Branch* = `main` e pasta **/docs** → Save.
 5. Em **Actions**, clique em **Ofertas diárias Shopee → Run workflow** para rodar a primeira vez agora.
-6. Depois de 1–2 minutos, abra `https://SEU-USUARIO.github.io/ofertas/`.
+6. Depois de 1–2 minutos, abra `https://SEU-USUARIO.github.io/ofertas/painel.html` (seu painel) e `https://SEU-USUARIO.github.io/ofertas/` (vitrine pública, para o link na bio).
 
 Daí em diante roda sozinho todo dia. Para mudar o horário, edite a linha `cron` em `.github/workflows/ofertas-diarias.yml` (o horário é em UTC: Brasília + 3h).
 
@@ -58,7 +58,7 @@ cp .env.example .env        # e preencha AppID e Senha
 npm run simular             # testa tudo com dados falsos, sem chamar a Shopee
 npm run coletar             # coleta real
 ```
-Depois abra `docs/index.html` no navegador. `npm test` roda os testes automáticos.
+Depois abra `docs/painel.html` (painel) e `docs/index.html` (vitrine) no navegador. `npm test` roda os testes automáticos.
 
 ---
 
@@ -80,7 +80,10 @@ Dica: nos relatórios da Shopee você filtra as vendas por Sub ID, então dá pa
 
 ## O que é gerado
 
-- `docs/index.html` — o painel.
+- `docs/painel.html` — o seu painel (copiar legendas/links, ver comissão).
+- `docs/index.html` — a vitrine pública: ofertas numeradas, para colocar como link na bio.
+- `docs/posts/` — artes geradas para o Instagram (apagadas depois de 7 dias).
+- `data/instagram-postados.json` — o que já foi postado no Instagram.
 - `data/ofertas/AAAA-MM-DD.json` — as ofertas do dia com links e legendas (é daqui que a parte de publicação no Instagram vai ler).
 - `data/ofertas/AAAA-MM-DD.csv` — a mesma lista para abrir no Excel.
 - `data/ultimas.json` — sempre a coleta mais recente.
@@ -95,6 +98,19 @@ Dica: nos relatórios da Shopee você filtra as vendas por Sub ID, então dá pa
 | `limite/instabilidade da API` | O robô espera e tenta de novo sozinho. Se for frequente, diminua `buscas` ou `paginas`. |
 | Poucas ofertas no dia | Filtros muito rígidos: veja a linha "recusados" no log e afrouxe o filtro que mais recusa. |
 
-## Próximo passo
+## Instagram automático
 
-Publicação automática no Instagram (imagem + legenda) lendo `data/ultimas.json`.
+Três vezes por dia (11:17, 16:43 e 20:07 de Brasília) o robô pega a melhor oferta do dia ainda não postada, monta a arte 1080×1350 (foto + preço + desconto + "Link na bio • oferta nº X") e publica no feed com a legenda.
+
+Como no Instagram o link da legenda não é clicável, o post manda para o **link na bio**, que é a vitrine (`index.html`): lá a pessoa digita o número da oferta e compra pelo seu link de afiliado.
+
+Configuração (uma vez):
+1. Conta do Instagram **profissional** (Criador ou Empresa). Não precisa de Página do Facebook.
+2. App na Meta (developers.facebook.com) com o caso de uso "Gerenciar mensagens e conteúdo no Instagram" e a conta adicionada em *Gerar tokens de acesso*.
+3. Copie o token gerado e crie o Secret `INSTAGRAM_TOKEN` no GitHub.
+4. Na bio do Instagram, coloque o link da vitrine.
+5. Teste em **Actions → Postar no Instagram → Run workflow**.
+
+O token vale 60 dias. Para renovar sozinho, crie um token do GitHub (Settings → Developer settings → Fine-grained tokens, só este repositório, permissão *Secrets: Read and write*) e salve como Secret `GH_PAT`; o robô "Renovar token do Instagram" roda toda segunda. Sem isso, gere um token novo na Meta a cada ~2 meses.
+
+Ajustes em `config.js → instagram` (posts por horário, não repetir produto, selo da arte). Horários em `.github/workflows/instagram.yml`. Dica: comece com poucos posts por dia; conta nova postando demais pode ter alcance limitado.

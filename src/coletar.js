@@ -83,6 +83,8 @@ export async function coletar({ simulado = false, log = console.log } = {}) {
     quantidade: config.quantidadePorDia, maxPorBusca: config.maxPorBusca,
   });
   log(`\nGerando ${escolhidas.length} links de afiliado…`);
+  const [, mes, dia] = hoje.split('-');
+  escolhidas.forEach((o, i) => { o.numero = i + 1; o.dia = `${dia}/${mes}`; });
   for (const o of escolhidas) {
     try {
       o.link = await cliente.gerarLinkCurto(o.linkProduto, config.subIds || []);
@@ -96,6 +98,7 @@ export async function coletar({ simulado = false, log = console.log } = {}) {
     o.legendaInstagram = gerarLegenda(o, config.legenda, 'instagram');
   }
   const finais = escolhidas.filter((o) => o.link);
+  finais.forEach((o, i) => { o.numero = i + 1; o.legendaInstagram = gerarLegenda(o, config.legenda, 'instagram'); });
 
   // 4) Salvar
   const resultado = {
@@ -127,7 +130,7 @@ export async function coletar({ simulado = false, log = console.log } = {}) {
   }
 
   gerarPainel();
-  log(`\n✅ ${finais.length} ofertas salvas em data/ofertas/${hoje}.json e painel atualizado (docs/index.html)`);
+  log(`\n✅ ${finais.length} ofertas salvas em data/ofertas/${hoje}.json e painel atualizado (docs/painel.html)`);
   return resultado;
 }
 
@@ -149,7 +152,7 @@ function paraCSV(ofertas) {
 }
 
 // Execução pela linha de comando
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   coletar({ simulado: process.argv.includes('--simulado') }).catch((e) => {
     console.error(`\n❌ ${e.message}`);
     process.exit(1);

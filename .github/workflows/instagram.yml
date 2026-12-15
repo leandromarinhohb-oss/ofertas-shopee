@@ -1,0 +1,74 @@
+name: Postar no Instagram
+
+on:
+  schedule:
+    # horários em UTC (Brasília + 3h). O GitHub pode atrasar alguns minutos.
+    - cron: '17 14 * * *'   # 11:17 em Brasília
+    - cron: '43 19 * * *'   # 16:43
+    - cron: '7 23 * * *'    # 20:07
+  workflow_dispatch:         # botão "Run workflow" para postar agora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repositorio
+  cancel-in-progress: false
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar token
+        id: tk
+        run: |
+          if [ -z "$INSTAGRAM_TOKEN" ]; then
+            echo "::warning::INSTAGRAM_TOKEN ainda não foi configurado nos Secrets; nada a postar."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.tk.outputs.ok == 'true'
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        if: steps.tk.outputs.ok == 'true'
+        run: npm install --no-audit --no-fund
+
+      - name: Gerar a arte do post
+        if: steps.tk.outputs.ok == 'true'
+        run: node src/instagram.js preparar
+
+      - name: Enviar a arte (o Instagram baixa a imagem por um link público)
+        if: steps.tk.outputs.ok == 'true'
+        run: |
+          git config user.name "robo-ofertas"
+          git config user.email "robo-ofertas@users.noreply.github.com"
+          git add docs/posts data/instagram-fila.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Arte do post do Instagram"
+            git pull --rebase -q
+            git push
+          fi
+
+      - name: Publicar no Instagram
+        if: steps.tk.outputs.ok == 'true'
+        run: node src/instagram.js publicar
+
+      - name: Registrar o que foi postado
+        if: steps.tk.outputs.ok == 'true'
+        run: |
+          git add data
+          if ! git diff --staged --quiet; then
+            git commit -m "Post publicado no Instagram"
+            git pull --rebase -q
+            git push
+          fi

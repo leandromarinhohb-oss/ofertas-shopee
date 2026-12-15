@@ -1,9 +1,10 @@
-// Gera o painel (docs/index.html): uma página única, sem servidor, com as ofertas dos últimos dias.
+// Gera o painel (docs/painel.html): uma página única, sem servidor, com as ofertas dos últimos dias.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import config from '../config.js';
 import { PASTA_DADOS, PASTA_PAINEL, lerJSON } from './util.js';
+import { gerarVitrine } from './vitrine.js';
 
 export function gerarPainel() {
   const pasta = path.join(PASTA_DADOS, 'ofertas');
@@ -15,7 +16,9 @@ export function gerarPainel() {
     .filter(Boolean);
   const dados = JSON.stringify(dias).replace(/</g, '\\u003c');
   fs.mkdirSync(PASTA_PAINEL, { recursive: true });
-  fs.writeFileSync(path.join(PASTA_PAINEL, 'index.html'), HTML.replace('__DADOS__', dados));
+  // Painel de controle (seu) em painel.html; a vitrine pública (link na bio) em index.html
+  fs.writeFileSync(path.join(PASTA_PAINEL, 'painel.html'), HTML.replace('__DADOS__', dados));
+  gerarVitrine(dias);
   // Evita que o GitHub Pages tente processar a pasta com Jekyll
   fs.writeFileSync(path.join(PASTA_PAINEL, '.nojekyll'), '');
 }
@@ -201,7 +204,7 @@ function render() {
     <article class="card\${postados[o.itemId] ? ' postado' : ''}" data-id="\${esc(o.itemId)}">
       <div class="foto">
         <img src="\${esc(o.imagem)}" alt="" loading="lazy">
-        \${o.desconto ? '<span class="selo-desc">-' + o.desconto + '%</span>' : ''}
+        \${o.desconto ? '<span class="selo-desc">' + (o.numero ? 'nº ' + o.numero + ' · ' : '') + '-' + o.desconto + '%</span>' : ''}
         <span class="nota-pont" title="Pontuação da oferta">★ \${o.pontuacao.toFixed(0)}</span>
       </div>
       <div class="corpo">
@@ -243,7 +246,7 @@ $('copiarTudo').addEventListener('click', () => {
 </html>
 `;
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   gerarPainel();
-  console.log('Painel gerado em docs/index.html');
+  console.log('Painel gerado em docs/painel.html e vitrine em docs/index.html');
 }

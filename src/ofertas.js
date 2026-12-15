@@ -129,9 +129,13 @@ export function gerarLegenda(o, cfg = {}, estilo = 'whatsapp') {
     `⭐ ${o.nota.toFixed(1).replace('.', ',')} · ${vendasTexto(o.vendas)}`,
     o.selo ? `✅ ${o.selo}` : null,
     '',
-    zap ? `${cfg.chamada || '🛒 Garanta o seu:'} ${o.link}` : '🔗 Link na bio / nos stories',
+    zap
+      ? `${cfg.chamada || '🛒 Garanta o seu:'} ${o.link}`
+      : `🔗 Link na bio → oferta nº ${o.numero ?? ''}${o.dia ? ` (${o.dia})` : ''}`,
     '',
     '⚠️ Preço e estoque podem mudar a qualquer momento.',
+    zap ? null : 'Link de afiliado: posso receber comissão pelas compras.',
+    zap ? null : '',
     zap ? null : (cfg.hashtags || []).join(' '),
   ];
   return linhas.filter((l) => l !== null).join('\n').trim();
