@@ -46,7 +46,7 @@ function dicaDeErro(msg = '') {
 }
 
 export class ShopeeAfiliados {
-  constructor({ appId, secret, endpoint = ENDPOINT_BR, pausaMs = 400, log = console.log } = {}) {
+  constructor({ appId, secret, endpoint = ENDPOINT_BR, pausaMs = 1000, log = console.log } = {}) {
     if (!appId || !secret) {
       throw new Error('Faltam as credenciais. Defina SHOPEE_APP_ID e SHOPEE_APP_SECRET (veja o README).');
     }
@@ -102,11 +102,13 @@ export class ShopeeAfiliados {
         const erro = json.errors[0];
         const codigo = erro.extensions?.code;
         const msg = erro.message || JSON.stringify(erro);
-        // 10030 = limite de requisições; erros 5xx = instabilidade → tenta de novo
-        if (codigo === 10030 || resp.status === 429 || resp.status >= 500) {
-          ultimoErro = new ErroShopee(msg, codigo);
-          this.log(`  ! limite/instabilidade da API (código ${codigo ?? resp.status}), aguardando…`);
-          await esperar(2000 * 2 ** tentativa);
+        // 10030 = limite de requisições; 10000 = erro interno da Shopee (passageiro);
+        // erros 5xx = instabilidade → tenta de novo com espera crescente
+        const numerico = Number(codigo ?? /\[(\d+)\]/.exec(msg)?.[1]);
+        if (numerico === 10030 || numerico === 10000 || resp.status === 429 || resp.status >= 500) {
+          ultimoErro = new ErroShopee(`Shopee: ${msg}`, numerico);
+          this.log(`  ! instabilidade da API (código ${numerico || resp.status}), tentando de novo…`);
+          await esperar(1500 * 2 ** tentativa);
           continue;
         }
         throw new ErroShopee(`Shopee: ${msg}${codigo ? ` (código ${codigo})` : ''}${dicaDeErro(msg)}`, codigo);
